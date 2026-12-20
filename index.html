@@ -63,8 +63,9 @@
     <label><input type="radio" name="delivery" value="Pickup" required> Pickup</label>
     <label><input type="radio" name="delivery" value="Delivery"> Delivery</label>
   </div>
+  <div id="delNote" class="hint" style="display:none;margin-top:10px;padding:10px 12px;background:#f6e6f8;border-radius:10px;color:#2b1634;font-size:.88rem">🚚 Delivery charges depend on the distance. We'll confirm the exact fee with your order price.</div>
   <label>Delivery address</label>
-  <textarea name="address" maxlength="300" placeholder="Only needed for delivery"></textarea>
+  <textarea name="address" maxlength="300" placeholder="Only needed for delivery – include area, pincode and a landmark so we can work out the distance"></textarea>
 
   <h2>Your cake</h2>
   <div class="row">
@@ -121,6 +122,10 @@ const ENDPOINT = "https://script.google.com/macros/s/AKfycbzzW4EXCGCJgybTXxUoUJ5
 const f = document.getElementById('f');
 const d = document.getElementById('date');
 d.min = new Date(Date.now() - new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+
+f.querySelectorAll('input[name=delivery]').forEach(r => r.addEventListener('change', () => {
+  document.getElementById('delNote').style.display = f.delivery.value === 'Delivery' ? 'block' : 'none';
+}));
 
 f.addEventListener('submit', async e => {
   e.preventDefault();
