@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order a Cake – CreamyCheers</title>
+<style>
+  :root{--p:#7b2d8e;--pk:#e8559a;--bg:#fbf4fb;--ink:#2b1634}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:linear-gradient(135deg,var(--p),var(--pk));color:#fff;text-align:center;padding:28px 16px}
+  header h1{margin:0;font-size:1.7rem} header p{margin:6px 0 0;opacity:.92}
+  form{max-width:680px;margin:-16px auto 40px;background:#fff;border-radius:16px;padding:22px;box-shadow:0 6px 24px #7b2d8e22}
+  h2{font-size:1.05rem;color:var(--p);border-bottom:2px solid #f0d9f3;padding-bottom:6px;margin:24px 0 12px}
+  h2:first-child{margin-top:0}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  label{display:block;font-size:.9rem;font-weight:600;margin:10px 0 4px}
+  input,select,textarea{width:100%;padding:11px;border:1.5px solid #dcc5e0;border-radius:10px;font:inherit;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pk);box-shadow:0 0 0 3px #e8559a33}
+  textarea{min-height:84px;resize:vertical}
+  .radios{display:flex;gap:10px;flex-wrap:wrap}
+  .radios label{font-weight:500;margin:0;border:1.5px solid #dcc5e0;border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+  .radios input{width:auto}
+  .hint{font-size:.8rem;color:#7a6a82;margin-top:4px}
+  .req{color:#d4204f}
+  button{width:100%;margin-top:22px;padding:14px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--p),var(--pk));color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.6;cursor:wait}
+  .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+  #done{display:none;max-width:680px;margin:-16px auto 40px;background:#fff;border-radius:16px;padding:32px 22px;text-align:center;box-shadow:0 6px 24px #7b2d8e22}
+  #done h2{border:0;font-size:1.4rem}
+  #err{color:#d4204f;text-align:center;margin-top:12px;display:none}
+  .ref{display:inline-block;background:#f6e6f8;padding:8px 16px;border-radius:10px;font-weight:700;font-size:1.2rem;letter-spacing:1px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎂 Order Your Cake</h1>
+  <p>CreamyCheers – tell us what you'd love and we'll get back to you</p>
+</header>
+
+<form id="f" autocomplete="on">
+  <h2>About you</h2>
+  <div class="row">
+    <div><label>Your name <span class="req">*</span></label><input name="name" required maxlength="80" autocomplete="name"></div>
+    <div><label>Phone / WhatsApp <span class="req">*</span></label><input name="phone" type="tel" required pattern="[0-9+\s\-]{8,15}" maxlength="15" autocomplete="tel"></div>
+  </div>
+
+  <h2>When &amp; where</h2>
+  <div class="row">
+    <div><label>Date needed <span class="req">*</span></label><input name="date" type="date" id="date" required></div>
+    <div><label>Preferred time</label><input name="time" type="time"></div>
+  </div>
+  <label>Pickup or delivery? <span class="req">*</span></label>
+  <div class="radios">
+    <label><input type="radio" name="delivery" value="Pickup" required> Pickup</label>
+    <label><input type="radio" name="delivery" value="Delivery"> Delivery</label>
+  </div>
+  <label>Delivery address</label>
+  <textarea name="address" maxlength="300" placeholder="Only needed for delivery"></textarea>
+
+  <h2>Your cake</h2>
+  <div class="row">
+    <div><label>Occasion</label>
+      <select name="occasion"><option value="">Select…</option><option>Birthday</option><option>Anniversary</option><option>Wedding</option><option>Baby shower</option><option>Festival</option><option>Corporate</option><option>Just because</option><option>Other</option></select></div>
+    <div><label>Cake type</label>
+      <select name="cakeType"><option value="">Select…</option><option>Regular cake</option><option>Photo cake</option><option>Theme / designer cake</option><option>Tier cake</option><option>Cupcakes</option><option>Cake jar / dessert</option><option>Other</option></select></div>
+  </div>
+  <div class="row">
+    <div><label>Flavour</label>
+      <select name="flavour"><option value="">Select…</option><option>Chocolate</option><option>Vanilla</option><option>Butterscotch</option><option>Black Forest</option><option>Red Velvet</option><option>Pineapple</option><option>Strawberry</option><option>Mango</option><option>Other (tell us below)</option></select></div>
+    <div><label>Weight (kg)</label>
+      <select name="weight"><option value="">Select…</option><option>0.5</option><option>1</option><option>1.5</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+  </div>
+  <div class="row">
+    <div><label>Shape</label>
+      <select name="shape"><option value="">Select…</option><option>Round</option><option>Square</option><option>Heart</option><option>Rectangle</option><option>Custom</option></select></div>
+    <div><label>Egg or eggless?</label>
+      <select name="eggless"><option value="">Select…</option><option>Eggless</option><option>With egg</option></select></div>
+  </div>
+  <label>Message on cake</label>
+  <input name="message" maxlength="80" placeholder="e.g. Happy Birthday Riya!">
+  <label>Design / theme ideas</label>
+  <textarea name="design" maxlength="500" placeholder="Colours, theme, characters, toppers…"></textarea>
+  <label>Reference link (Instagram / Pinterest)</label>
+  <input name="link" type="url" maxlength="300" placeholder="https://…">
+  <div class="hint">You can send reference photos on WhatsApp after submitting.</div>
+
+  <h2>Anything else</h2>
+  <div class="row">
+    <div><label>Budget (₹)</label><input name="budget" inputmode="numeric" maxlength="8" placeholder="Approx."></div>
+    <div><label>Allergies</label><input name="allergies" maxlength="150" placeholder="Nuts, gluten…"></div>
+  </div>
+  <label>Notes</label>
+  <textarea name="notes" maxlength="500"></textarea>
+
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button id="btn" type="submit">Send my order request</button>
+  <div id="err">Couldn't send. Please check your connection and try again.</div>
+</form>
+
+<div id="done">
+  <h2>Thank you! 🎉</h2>
+  <p>We've received your request. Your reference:</p>
+  <p><span class="ref" id="refOut"></span></p>
+  <p>We'll contact you on WhatsApp shortly to confirm the price and details.</p>
+</div>
+
+<script>
+// >>> PASTE your Apps Script Web app URL between the quotes (see README) <<<
+const ENDPOINT = "";
+
+const f = document.getElementById('f');
+const d = document.getElementById('date');
+d.min = new Date(Date.now() - new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('btn'), err = document.getElementById('err');
+  err.style.display = 'none';
+  if (f.delivery.value === 'Delivery' && !f.address.value.trim()) {
+    err.textContent = 'Please enter the delivery address.'; err.style.display = 'block'; return;
+  }
+  if (!ENDPOINT) { err.textContent = 'Form is not connected to the sheet yet (ENDPOINT is empty).'; err.style.display = 'block'; return; }
+  const ref = 'CC-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+  const data = new URLSearchParams(new FormData(f));
+  data.set('ref', ref);
+  btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    // no-cors: Apps Script doesn't send CORS headers; the request still arrives.
+    await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: data });
+    f.style.display = 'none';
+    document.getElementById('refOut').textContent = ref;
+    document.getElementById('done').style.display = 'block';
+    scrollTo(0, 0);
+  } catch (x) {
+    err.textContent = "Couldn't send. Please check your connection and try again.";
+    err.style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Send my order request';
+  }
+});
+</script>
+</body>
+</html>
